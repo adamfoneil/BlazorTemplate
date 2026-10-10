@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Radzen;
+using Web;
 using Web.Components;
 using Web.Components.Account;
 
@@ -28,7 +29,8 @@ builder.Services.AddAuthentication(options =>
     })
     .AddIdentityCookies();
 
-var connectionString = DbFactory.GetConnectionString(args, builder.Configuration);
+var (connectionName, connectionString) = DbFactory.GetConnectionString(args, builder.Configuration);
+builder.Services.Configure<DbConnectionInfo>(opt => opt.ConnectionName = connectionName);
 builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseNpgsql(connectionString));
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
