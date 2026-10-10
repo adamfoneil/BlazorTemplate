@@ -3,6 +3,8 @@ This is a Blazor Server app template with
 - [Radzen](https://blazor.radzen.com/) components
 - [Bootstrap 6](https://getbootstrap.com/)
 
+When using for the first time, remove the `UserSecretsId` element from the `Web.csproj` file so it can regenerate.
+
 # About the database
 
 The [DbFactory](Database/DbFactory.cs) class is needed for migrations. It has a `GetConnectionInfo` method used both by the `DbFactory` class and Web app startup. In particular, it looks at the startup `string[] args` followed by a `ConnectionName` config value. If neither is set, it uses a connection string called `Local`.
@@ -24,3 +26,7 @@ I have my own cloud logging app called [Bramblelog](https://bramblelog.dev). The
 ```
 
 Bramblelog works like any `ILogger<T>` provider.
+
+# Known Issues
+- Dark mode support doesn't work in the Account/ pages.
+- Account/Passkeys page doesn't work. Seems to be issue with ASP.NET Identity EF Core migration -- the `AspNetUserPasskeys` table is not created.
