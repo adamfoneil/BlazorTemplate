@@ -29,7 +29,7 @@ builder.Services.AddAuthentication(options =>
     })
     .AddIdentityCookies();
 
-var (connectionName, connectionString) = DbFactory.GetConnectionString(args, builder.Configuration);
+var (connectionName, connectionString) = DbFactory.GetConnectionInfo(args, builder.Configuration);
 builder.Services.Configure<DbConnectionInfo>(opt => opt.ConnectionName = connectionName);
 builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseNpgsql(connectionString));
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();

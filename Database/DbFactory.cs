@@ -13,15 +13,15 @@ public class DbFactory : IDesignTimeDbContextFactory<ApplicationDbContext>
 
     public ApplicationDbContext CreateDbContext(string[] args)
     {
-        var (_, connectionString) = GetConnectionString(args, Config);
+        var (_, connectionString) = GetConnectionInfo(args, Config);
         var optionsBuilder = new DbContextOptionsBuilder<ApplicationDbContext>();
         optionsBuilder.UseNpgsql(connectionString);
         return new ApplicationDbContext(optionsBuilder.Options);
     }
 
-    public static (string ConnectionName, string ConnectionString) GetConnectionString(string[] args, IConfiguration config)
+    public static (string ConnectionName, string ConnectionString) GetConnectionInfo(string[] args, IConfiguration config)
     {
-        var connectionName = args.Length == 1 ? args[0] : "Local";
+        var connectionName = args.Length == 1 ? args[0] : config.GetValue<string>("ConnectionName") ?? "Local";
         return (connectionName, config.GetConnectionString(connectionName) ?? throw new Exception($"Connection string '{connectionName}' not found"));
     }
 }
