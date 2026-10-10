@@ -13,14 +13,14 @@
 
 <PageTitle>Log in</PageTitle>
 
-<h1>Log in</h1>
-<div class="row">
-    <div class="col-lg-6">
+<h1 class="text-center">Log in</h1>
+<div class="d-flex justify-content-center flex-column">
+    <div class="offset-3 mx-auto col-6">
         <section>
             <StatusMessage Message="@errorMessage" />
             <EditForm EditContext="editContext" method="post" OnSubmit="LoginUser" FormName="login">
                 <DataAnnotationsValidator />
-                <h2>Use a local account to log in.</h2>
+                <h2>Use a local account</h2>
                 <hr />
                 <ValidationSummary class="text-danger" role="alert" />
                 <div class="form-floating mb-3">
@@ -62,9 +62,9 @@
             </EditForm>
         </section>
     </div>
-    <div class="col-lg-4 col-lg-offset-2">
+    <div class="offset-3 mx-auto mt-7 justify-content-center col-6">
         <section>
-            <h3>Use another service to log in.</h3>
+            <h3 class="text-center">Use another service to log in</h3>
             <hr />
             <ExternalLoginPicker />
         </section>
