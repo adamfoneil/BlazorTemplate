@@ -21,7 +21,7 @@ public class DbFactory : IDesignTimeDbContextFactory<ApplicationDbContext>
 
     public static string GetConnectionString(string[] args, IConfiguration config)
     {
-        var connectionName = args.Length == 1 ? args[0] : "DefaultConnection";
+        var connectionName = args.Length == 1 ? args[0] : "Local";
         return config.GetConnectionString(connectionName) ?? throw new Exception($"Connection string '{connectionName}' not found");
     }
 }
