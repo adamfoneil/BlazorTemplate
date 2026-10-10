@@ -31,7 +31,7 @@ builder.Services.AddAuthentication(options =>
 
 var (connectionName, connectionString) = DbFactory.GetConnectionInfo(args, builder.Configuration);
 builder.Services.Configure<DbConnectionInfo>(opt => opt.ConnectionName = connectionName);
-builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseNpgsql(connectionString));
+builder.Services.AddDbContextFactory<ApplicationDbContext>(options => options.UseNpgsql(connectionString), ServiceLifetime.Singleton);
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
 builder.Services.AddIdentityCore<ApplicationUser>(options =>

@@ -9,6 +9,8 @@ The [DbFactory](Database/DbFactory.cs) class is needed for migrations. It has a 
 
 There's a [DbConnectionInfo](Web/DbConnectionInfo.cs) class that has the active connection name set in startup. You can inject this in any component to show the active db connection name.
 
+Note also that I use a DbContextFactory instead of plain DbContext since that works better for Blazor. If you use an ordinary DbContext, you'll get a lot of threading errors. Using a DbContextFactory instead lets you control the DbContext lifecycle explicitly within your own `using` blocks.
+
 # Bramblelog
 
 I have my own cloud logging app called [Bramblelog](https://bramblelog.dev). The client package is included but not configured. You can enable it by adding a `Bramblelog` section to your configuration, either in dev secrets or appsettings.json. Example:
