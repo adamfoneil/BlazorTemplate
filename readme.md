@@ -3,7 +3,7 @@ This is a Blazor Server app template with
 - [Radzen](https://blazor.radzen.com/) components
 - [Bootstrap 6](https://getbootstrap.com/)
 
-When using for the first time, remove the `UserSecretsId` element from the `Web.csproj` file so it can regenerate.
+When using for the first time, remove the `UserSecretsId` element from the `Web.csproj` file so it can regenerate. After you regenerate the secrets file in the Web project, update the [guid](https://github.com/adamfoneil/BlazorTemplate/blob/f9cf13404c6fcba932fcc688b6135c358ba5a624/Database/DbFactory.cs#L11) referenced here. This way, you can use secrets in your DbContext factory without committing in source.
 
 # Package management
 
