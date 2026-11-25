@@ -1,8 +1,9 @@
 ﻿@page "/Account/Manage"
 
 @using System.ComponentModel.DataAnnotations
-@using Microsoft.AspNetCore.Identity
 @using Database
+@using Database.Extensions
+@using Microsoft.AspNetCore.Identity
 
 @inject UserManager<ApplicationUser> UserManager
 @inject SignInManager<ApplicationUser> SignInManager
@@ -27,6 +28,17 @@
                 <label for="Input.PhoneNumber" class="form-label">Phone number</label>
                 <ValidationMessage For="() => Input.PhoneNumber" class="text-danger" />
             </div>
+            <div class="form-floating mb-3">
+                <InputSelect @bind-Value="Input.TimeZoneId" class="form-control">
+                    <option value="">(not set)</option>
+                    @foreach (var item in allTimeZones)
+                    {
+                        <option value="@item.Id">@item.DisplayName</option>
+                    }
+                </InputSelect>
+                <label for="time-zone" class="form-label">Time zone</label>
+            </div>
+
             <button type="submit" class="w-100 btn btn-lg btn-primary">Save</button>
         </EditForm>
     </div>
@@ -36,6 +48,8 @@
     private ApplicationUser? user;
     private string? username;
     private string? phoneNumber;
+    private string? timeZoneId;
+    private IEnumerable<TimeZoneInfo> allTimeZones = [];
 
     [CascadingParameter]
     private HttpContext HttpContext { get; set; } = default!;
@@ -45,6 +59,8 @@
 
     protected override async Task OnInitializedAsync()
     {
+        allTimeZones = TimeZoneInfo.GetSystemTimeZones();
+
         Input ??= new();
 
         user = await UserManager.GetUserAsync(HttpContext.User);
@@ -56,8 +72,13 @@
 
         username = await UserManager.GetUserNameAsync(user);
         phoneNumber = await UserManager.GetPhoneNumberAsync(user);
+        timeZoneId = user.TimeZoneId;
 
         Input.PhoneNumber ??= phoneNumber;
+        if (HttpMethods.IsGet(HttpContext.Request.Method))
+        {
+            Input.TimeZoneId = timeZoneId;
+        }
     }
 
     private async Task OnValidSubmitAsync()
@@ -78,6 +99,18 @@
             }
         }
 
+        var newTimeZoneId = Input.TimeZoneId.NullIfEmpty();
+        if (newTimeZoneId != timeZoneId)
+        {
+            user.TimeZoneId = newTimeZoneId;
+            var updateResult = await UserManager.UpdateAsync(user);
+            if (!updateResult.Succeeded)
+            {
+                RedirectManager.RedirectToCurrentPageWithStatus("Error: Failed to set time zone.", HttpContext);
+                return;
+            }
+        }
+
         await SignInManager.RefreshSignInAsync(user);
         RedirectManager.RedirectToCurrentPageWithStatus("Your profile has been updated", HttpContext);
     }
@@ -87,5 +120,8 @@
         [Phone]
         [Display(Name = "Phone number")]
         public string? PhoneNumber { get; set; }
+
+        [Display(Name = "Time Zone")]
+        public string? TimeZoneId { get; set; }
     }
 }

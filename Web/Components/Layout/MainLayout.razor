@@ -1,25 +1,40 @@
-﻿@inherits LayoutComponentBase
+﻿@using AuthExtensions
+@using Database
+@inherits LayoutComponentBase
+@inject CurrentUserAccessor<ApplicationUser> CurrentUser
 
 <RadzenComponents @rendermode="InteractiveServer" />
 
-<div class="d-flex justify-content-between container mt-4">
-    <div>
-        <IconNavLink IconClass="home" Href="/" Text="Home" />
+<CascadingValue Value="_user">
+    <div class="d-flex justify-content-between container mt-4">
+        <div>
+            <IconNavLink IconClass="home" Href="/" Text="Home" />
+        </div>
+
+        <div>
+            <AccountInfo />
+        </div>
     </div>
 
-    <div>
-        <AccountInfo />
-    </div>
-</div>
+    <hr />
 
-<hr />
+    <main>
+        @Body
+    </main>
 
-<main>
-    @Body
-</main>
+</CascadingValue>
 
 <div id="blazor-error-ui" data-nosnippet>
     An unhandled error has occurred.
     <a href="." class="reload">Reload</a>
     <span class="dismiss">🗙</span>
 </div>
+
+@code {
+    ApplicationUser? _user;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _user = await CurrentUser.GetAsync();
+    }
+}

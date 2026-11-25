@@ -10,6 +10,15 @@
     <p>Db: @DbInfo.Value.ConnectionName</p>
 </div>
 
+<AuthorizeView>
+    <Authorized>
+        <div class="text-center mt-6">
+            <h2>Welcome @User?.UserName</h2>
+            <p>Your time zone is: @(User?.TimeZoneId ?? "UTC (not set)"), local time is @User?.LocalTime.ToString("T")</p>
+        </div>
+    </Authorized>
+</AuthorizeView>
+
 @code {
     [CascadingParameter] public ApplicationUser? User { get; set; }
 }

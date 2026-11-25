@@ -1,3 +1,4 @@
+using AuthExtensions;
 using Bramblelog;
 using Database;
 using Microsoft.AspNetCore.Components.Authorization;
@@ -19,6 +20,7 @@ builder.Services
 builder.Services.AddRadzenComponents();
 
 builder.Services.AddCascadingAuthenticationState();
+builder.Services.AddCurrentUserInfo<ApplicationUser, ApplicationUserClaimsFactory>();
 builder.Services.AddScoped<IdentityRedirectManager>();
 builder.Services.AddScoped<AuthenticationStateProvider, IdentityRevalidatingAuthenticationStateProvider>();
 
@@ -40,6 +42,7 @@ builder.Services.AddIdentityCore<ApplicationUser>(options =>
         options.Stores.SchemaVersion = IdentitySchemaVersions.Version3;
     })
     .AddEntityFrameworkStores<ApplicationDbContext>()
+    .AddClaimsPrincipalFactory<ApplicationUserClaimsFactory>() // custom claims factory here
     .AddSignInManager()
     .AddDefaultTokenProviders();
 
