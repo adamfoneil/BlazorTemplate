@@ -1,4 +1,5 @@
 ﻿@page "/"
+@using Database
 @inject IOptions<DbConnectionInfo> DbInfo
 
 <PageTitle>Home</PageTitle>
@@ -8,3 +9,7 @@
     <p>Welcome to your new app</p>
     <p>Db: @DbInfo.Value.ConnectionName</p>
 </div>
+
+@code {
+    [CascadingParameter] public ApplicationUser? User { get; set; }
+}
