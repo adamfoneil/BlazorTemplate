@@ -5,6 +5,10 @@ This is a Blazor Server app template with
 
 When using for the first time, remove the `UserSecretsId` element from the `Web.csproj` file so it can regenerate.
 
+# Package management
+
+NuGet package versions are managed centrally in `Directory.Packages.props`. Add or update package versions there, and add versionless `PackageReference` entries to the projects that use them.
+
 # About the database
 
 The [DbFactory](Database/DbFactory.cs) class is needed for migrations. It has a `GetConnectionInfo` method used both by the `DbFactory` class and Web app startup. In particular, it looks at the startup `string[] args` followed by a `ConnectionName` config value. If neither is set, it uses a connection string called `Local`.
