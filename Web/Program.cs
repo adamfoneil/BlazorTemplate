@@ -12,11 +12,11 @@ using Web.Components.Account;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Logging.AddShambleLog<ApplicationDbContext>(config => config.UseEFCore(), new() 
-{ 
-    DeleteAfter = TimeSpan.FromDays(2), 
-    Interval = TimeSpan.FromHours(1) 
-});
+builder.Logging.AddShambleLog<ApplicationDbContext>(config => config
+    .UseEFCore()
+    .WithRetentionPeriod(new() { DeleteAfter = TimeSpan.FromDays(2), Interval = TimeSpan.FromHours(12) })
+    .WithHttpRequestLogging()
+    .WithIdentityUser());
 
 builder.Services
     .AddRazorComponents()
