@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261125155735_TimeZone";
+    public override string LastMigrationId => "20261126020444_EFCoreLogging";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -227,6 +227,85 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("AspNetUserTokens");
             });
 
+        modelBuilder.Entity("ShambleLog.Core.Entities.CategoryLevel", b =>
+            {
+                b.Property<string>("Category")
+                    .HasColumnType("text");
+
+                b.Property<int>("Level")
+                    .HasColumnType("integer");
+
+                b.HasKey("Category");
+
+                b.ToTable("CategoryLevels", "logging");
+            });
+
+        modelBuilder.Entity("ShambleLog.Core.Entities.EFCoreEntry", b =>
+            {
+                b.Property<long>("LogEntryId")
+                    .HasColumnType("bigint");
+
+                b.Property<string>("CommandText")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<long>("ElapsedMs")
+                    .HasColumnType("bigint");
+
+                b.Property<string>("Parameters")
+                    .HasColumnType("text");
+
+                b.PrimitiveCollection<string[]>("Tags")
+                    .IsRequired()
+                    .HasColumnType("text[]");
+
+                b.PrimitiveCollection<string[]>("TargetTables")
+                    .IsRequired()
+                    .HasColumnType("text[]");
+
+                b.HasKey("LogEntryId");
+
+                b.ToTable("EFCoreEntries", "logging");
+            });
+
+        modelBuilder.Entity("ShambleLog.Core.Entities.LogEntry", b =>
+            {
+                var id = b.Property<long>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bigint");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
+
+                b.Property<string>("Category")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("Exception")
+                    .HasColumnType("text");
+
+                b.Property<int>("Level")
+                    .HasColumnType("integer");
+
+                b.Property<string>("Message")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("Properties")
+                    .IsRequired()
+                    .HasColumnType("jsonb");
+
+                b.Property<string>("Template")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<DateTime>("Timestamp")
+                    .HasColumnType("timestamp with time zone");
+
+                b.HasKey("Id");
+
+                b.ToTable("Entries", "logging");
+            });
+
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
             {
                 b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -276,6 +355,17 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
+            });
+
+        modelBuilder.Entity("ShambleLog.Core.Entities.EFCoreEntry", b =>
+            {
+                b.HasOne("ShambleLog.Core.Entities.LogEntry", "LogEntry")
+                    .WithOne()
+                    .HasForeignKey("ShambleLog.Core.Entities.EFCoreEntry", "LogEntryId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("LogEntry");
             });
 #pragma warning restore 612, 618
     }

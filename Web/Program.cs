@@ -1,17 +1,22 @@
 using AuthExtensions;
-using Bramblelog;
 using Database;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Radzen;
+using ShambleLog.Core;
+using ShambleLog.Core.Middleware;
 using Web;
 using Web.Components;
 using Web.Components.Account;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Logging.AddBramblelog(builder.Configuration);
+builder.Logging.AddShambleLog<ApplicationDbContext>(config => config.UseEFCore(), new() 
+{ 
+    DeleteAfter = TimeSpan.FromDays(2), 
+    Interval = TimeSpan.FromHours(1) 
+});
 
 builder.Services
     .AddRazorComponents()
@@ -72,6 +77,5 @@ app.MapRazorComponents<App>()
 
 // Add additional endpoints required by the Identity /Account Razor components.
 app.MapAdditionalIdentityEndpoints();
-app.MapBramblelogWebhook();
 
 app.Run();

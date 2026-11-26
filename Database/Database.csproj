@@ -33,4 +33,10 @@
 	<ItemGroup>
 	  <ProjectReference Include="..\AuthExtensions\AuthExtensions.csproj" />
 	</ItemGroup>
+
+	<ItemGroup>
+	  <Reference Include="ShambleLog.PostgreSQL">
+	    <HintPath>..\..\ShambleLog\ShambleLog.PostgreSQL\bin\Debug\net11.0\ShambleLog.PostgreSQL.dll</HintPath>
+	  </Reference>
+	</ItemGroup>
 </Project>

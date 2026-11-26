@@ -3,15 +3,52 @@ This is a Blazor Server app template with
 - [Radzen](https://blazor.radzen.com/) components
 - [Bootstrap 6](https://getbootstrap.com/)
 
-When using for the first time, remove the `UserSecretsId` element from the `Web.csproj` file so it can regenerate. After you regenerate the secrets file in the Web project, update the [guid](https://github.com/adamfoneil/BlazorTemplate/blob/f9cf13404c6fcba932fcc688b6135c358ba5a624/Database/DbFactory.cs#L11) referenced here. This way, you can use secrets in your DbContext factory without committing in source.
+# Using the template
+
+Install the template from the solution root, then create a solution in a separate directory:
+
+```powershell
+dotnet new install .
+dotnet new ao-blazor-server -o ..\MyBlazorApp
+```
+
+Each generated solution gets a new user secrets ID, shared by `Web\Web.csproj` and `Database\DbFactory.cs`. No manual GUID update is needed. Add your development secrets to the generated Web project; the values are stored outside the source tree and are not copied from the template.
 
 # Package management
 
 NuGet package versions are managed centrally in `Directory.Packages.props`. Add or update package versions there, and add versionless `PackageReference` entries to the projects that use them.
 
-# About the database
+# Database setup
 
-The [DbFactory](Database/DbFactory.cs) class is needed for migrations. It has a `GetConnectionInfo` method used both by the `DbFactory` class and Web app startup. In particular, it looks at the startup `string[] args` followed by a `ConnectionName` config value. If neither is set, it uses a connection string called `Local`.
+The app uses PostgreSQL. From the root of your generated solution:
+
+1. Install the .NET 11 SDK and start a PostgreSQL server. Create an empty database owned by a user that can create and alter tables, or use a user with permission to create the database and its tables.
+2. Install the EF Core CLI tool if it is not already installed. Use a tool version matching the EF Core major version in `Directory.Packages.props`:
+
+   ```powershell
+   dotnet tool install --global dotnet-ef --version 11.0.0
+   ```
+
+   If it is already installed with a different version, use `dotnet tool update --global dotnet-ef --version 11.0.0` instead. Check the installation with `dotnet ef --version`.
+
+3. Set the `Local` connection string in the Web project's user secrets, replacing the example values with your PostgreSQL details. Do not commit credentials to `appsettings.json`:
+
+   ```powershell
+   dotnet user-secrets set "ConnectionStrings:Local" "Host=localhost;Port=5432;Database=MyBlazorApp;Username=your_user;Password=your_password" --project Web
+   ```
+
+   User secrets are not encrypted, and a password entered on the command line may be saved in shell history. Use development-only credentials.
+
+4. Apply the existing migrations, then start the app:
+
+   ```powershell
+   dotnet ef database update --project Database --startup-project Database
+   dotnet run --project Web
+   ```
+
+   The update creates the database if it does not exist and the PostgreSQL user has permission, then applies the migrations. Otherwise, create the database first. Review migrations and back up existing databases before applying changes outside development. For deployment, use credentials and a configuration method appropriate to your environment rather than development user secrets.
+
+The [DbFactory](Database/DbFactory.cs) class is used for migrations. Both it and Web startup select a connection name from the first argument, then the `ConnectionName` configuration value, defaulting to `Local`. The factory reads `Web\appsettings.json` and the shared user secrets; Web startup also uses the normal ASP.NET Core configuration sources, including user secrets in Development. Set the connection string in the shared secrets for local migrations and development.
 
 There's a [DbConnectionInfo](Web/DbConnectionInfo.cs) class that has the active connection name set in startup. You can inject this in any component to show the active db connection name.
 
