@@ -1,0 +1,15 @@
+﻿@page "/Admin/Log"
+@using Microsoft.AspNetCore.Authorization
+@using ShambleLog.Core.Queries
+@using ShambleLog.RCL
+@attribute [Authorize(Roles = "Admin")]
+@inject CategoryLevelQuery CategoryLevelQuery
+@inject ScopedQueryRunner Queries
+
+<h3>Log</h3>
+
+<LogViewer CategoryLevelQuery="CategoryLevelQuery" Queries="Queries" EFCoreEnabled="true" />
+
+@code {
+
+}

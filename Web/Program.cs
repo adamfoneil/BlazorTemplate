@@ -6,6 +6,8 @@ using Microsoft.EntityFrameworkCore;
 using Radzen;
 using ShambleLog.Core;
 using ShambleLog.Core.Middleware;
+using ShambleLog.Core.Queries;
+using ShambleLog.PostgreSQL;
 using Web;
 using Web.Components;
 using Web.Components.Account;
@@ -13,10 +15,17 @@ using Web.Components.Account;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Logging.AddShambleLog<ApplicationDbContext>(config => config
-    .UseEFCore()
+    .TrackEFCoreQueries()
     .WithRetentionPeriod(new() { DeleteAfter = TimeSpan.FromDays(2), Interval = TimeSpan.FromHours(12) })
     .WithHttpRequestLogging()
     .WithIdentityUser());
+
+// Shamblelog UI components
+builder.Services.AddTransient<LogQuery, PostgreSQLLogQuery>();
+builder.Services.AddTransient<CategorySummaryQuery>();
+builder.Services.AddTransient<CategoryLevelQuery>();
+builder.Services.AddTransient<ScopedQueryRunner>();
+builder.Services.AddTransient<EFCoreMetricsQuery>();
 
 builder.Services
     .AddRazorComponents()
@@ -46,6 +55,7 @@ builder.Services.AddIdentityCore<ApplicationUser>(options =>
         options.SignIn.RequireConfirmedAccount = true;
         options.Stores.SchemaVersion = IdentitySchemaVersions.Version3;
     })
+    .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>()
     .AddClaimsPrincipalFactory<ApplicationUserClaimsFactory>() // custom claims factory here
     .AddSignInManager()

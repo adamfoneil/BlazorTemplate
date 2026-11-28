@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261126020444_EFCoreLogging";
+    public override string LastMigrationId => "20261127231815_CategoryLevelTemp";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -232,6 +232,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("Category")
                     .HasColumnType("text");
 
+                b.Property<bool>("IsTemporary")
+                    .HasColumnType("boolean");
+
                 b.Property<int>("Level")
                     .HasColumnType("integer");
 
@@ -360,12 +363,17 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
         modelBuilder.Entity("ShambleLog.Core.Entities.EFCoreEntry", b =>
             {
                 b.HasOne("ShambleLog.Core.Entities.LogEntry", "LogEntry")
-                    .WithOne()
+                    .WithOne("EFCoreEntry")
                     .HasForeignKey("ShambleLog.Core.Entities.EFCoreEntry", "LogEntryId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
                 b.Navigation("LogEntry");
+            });
+
+        modelBuilder.Entity("ShambleLog.Core.Entities.LogEntry", b =>
+            {
+                b.Navigation("EFCoreEntry");
             });
 #pragma warning restore 612, 618
     }

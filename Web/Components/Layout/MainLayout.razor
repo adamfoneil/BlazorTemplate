@@ -9,6 +9,11 @@
     <div class="d-flex justify-content-between container mt-4">
         <div>
             <IconNavLink IconClass="home" Href="/" Text="Home" />
+            <AuthorizeView Roles="Admin">
+                <Authorized>
+                    <IconNavLink IconClass="list_alt" Text="Logs" Href="/Admin/Log" />
+                </Authorized>
+            </AuthorizeView>
         </div>
 
         <div>

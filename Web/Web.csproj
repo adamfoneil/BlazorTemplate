@@ -13,6 +13,7 @@
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
     <PackageReference Include="Radzen.Blazor" />
+    <PackageReference Include="ShambleLog.RCL" />
   </ItemGroup>
 
   <ItemGroup>
