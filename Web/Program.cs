@@ -14,18 +14,11 @@ using Web.Components.Account;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Logging.AddShambleLog<ApplicationDbContext>(config => config
+builder.Logging.AddShambleLogPostgreSQL<ApplicationDbContext>(config => config
     .TrackEFCoreQueries()
     .WithRetentionPeriod(new() { DeleteAfter = TimeSpan.FromDays(2), Interval = TimeSpan.FromHours(12) })
     .WithHttpRequestLogging()
     .WithIdentityUser());
-
-// Shamblelog UI components
-builder.Services.AddTransient<LogQuery, PostgreSQLLogQuery>();
-builder.Services.AddTransient<CategorySummaryQuery>();
-builder.Services.AddTransient<CategoryLevelQuery>();
-builder.Services.AddTransient<ScopedQueryRunner>();
-builder.Services.AddTransient<EFCoreMetricsQuery>();
 
 builder.Services
     .AddRazorComponents()

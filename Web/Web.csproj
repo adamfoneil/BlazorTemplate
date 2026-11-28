@@ -13,6 +13,7 @@
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
     <PackageReference Include="Radzen.Blazor" />
+    <PackageReference Include="ShambleLog.PostgreSQL" />
     <PackageReference Include="ShambleLog.RCL" />
   </ItemGroup>
 
@@ -20,10 +21,5 @@
     <ProjectReference Include="..\Database\Database.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Reference Include="ShambleLog.PostgreSQL">
-      <HintPath>..\..\ShambleLog\ShambleLog.PostgreSQL\bin\Debug\net11.0\ShambleLog.PostgreSQL.dll</HintPath>
-    </Reference>
-  </ItemGroup>
 
 </Project>
