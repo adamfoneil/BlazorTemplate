@@ -8,7 +8,8 @@ namespace Database;
 public class ApplicationUserClaimsFactory(
     IDbContextFactory<ApplicationDbContext> dbFactory,
     UserManager<ApplicationUser> userManager,
-    IOptions<IdentityOptions> optionsAccessor) : UserClaimsPrincipalFactory<ApplicationUser>(userManager, optionsAccessor)
+    RoleManager<IdentityRole> roleManager,
+    IOptions<IdentityOptions> optionsAccessor) : UserClaimsPrincipalFactory<ApplicationUser, IdentityRole>(userManager, roleManager, optionsAccessor)
 {
     private readonly IDbContextFactory<ApplicationDbContext> _dbFactory = dbFactory;
 
