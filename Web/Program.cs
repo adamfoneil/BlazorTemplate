@@ -4,16 +4,19 @@ using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Radzen;
+using ShambleLog.Core;
 using ShambleLog.Core.Middleware;
 using ShambleLog.PostgreSQL;
+using ShambleLog.RCL;
 using Web;
 using Web.Components;
 using Web.Components.Account;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Logging.AddShambleLogPostgreSQL<ApplicationDbContext>(config => config
+builder.Logging.AddShambleLog<ApplicationDbContext>(config => config
     .TrackEFCoreQueries()
+    .WithBlazorUI<PostgreSQLLogQuery>(builder.Services)
     .WithRetentionPeriod(new() { DeleteAfter = TimeSpan.FromDays(2), Interval = TimeSpan.FromHours(12) })
     .WithHttpRequestLogging()
     .WithIdentityUser());
