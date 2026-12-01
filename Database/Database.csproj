@@ -21,6 +21,7 @@
 		<PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
 		<PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
 		<PackageReference Include="ShambleLog.Core" />
+		<PackageReference Include="ShambleLog.PostgreSQL" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -33,11 +34,5 @@
 
 	<ItemGroup>
 	  <ProjectReference Include="..\AuthExtensions\AuthExtensions.csproj" />
-	</ItemGroup>
-
-	<ItemGroup>
-	  <Reference Include="ShambleLog.PostgreSQL">
-	    <HintPath>..\..\ShambleLog\ShambleLog.PostgreSQL\bin\Debug\net11.0\ShambleLog.PostgreSQL.dll</HintPath>
-	  </Reference>
 	</ItemGroup>
 </Project>

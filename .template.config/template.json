@@ -3,7 +3,7 @@
   "name": "AO Blazor Server",
   "shortName": "ao-blazor-server",
   "author": "Adam O'Neil",
-  "sourceName": "AO Blazor Server",
+  "sourceName": "BlazorTemplate",
   "description": ".NET 11 Blazor Server app with Radzen components, EF Core (PostgreSQL), Identity, and Bramblelog",
   "guids": [
     "31967f0f-7f6d-4f54-9764-6d2562f41493"
@@ -12,7 +12,7 @@
     {
       "modifiers": [
         {
-          "exclude": [ ".git/**", ".vs/**", "session-state/**" ]
+          "exclude": [ ".git/**", ".vs/**", "session-state/**", "Package/**", "**/bin/**", "**/obj/**", "**/*.user" ]
         }
       ]
     }

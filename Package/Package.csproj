@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>AO.BlazorTemplate</PackageId>
+    <PackageVersion>1.0.0</PackageVersion>
+    <Title>Blazor Template (Adam O'Neil)</Title>
+    <Authors>Adam O'Neil</Authors>
+    <Description>A Blazor Server template project created by Adam O'Neil.</Description>
+    <PackageTags>dotnet-new;templates;blazor-server</PackageTags>
+    <PackageProjectUrl>https://github.com/adamfoneil/BlazorTemplate</PackageProjectUrl>
+
+    <!-- Keep package type as 'Template' to show the package as a template package on nuget.org and make your template available in dotnet new search.-->
+    <PackageType>Template</PackageType>
+    <TargetFramework>$(BundledNETCoreAppTargetFramework)</TargetFramework>
+    <IncludeContentInPack>true</IncludeContentInPack>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <ContentTargetFolders>content</ContentTargetFolders>
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
+    <NoDefaultExcludes>true</NoDefaultExcludes>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <LocalizeTemplates>false</LocalizeTemplates>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.TemplateEngine.Authoring.Tasks" Version="*" PrivateAssets="all" IsImplicitlyDefined="true"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\.template.config\**\*" PackagePath="content\BlazorTemplate\.template.config\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Include="..\AuthExtensions\**\*" Exclude="..\AuthExtensions\**\bin\**;..\AuthExtensions\**\obj\**;..\AuthExtensions\**\*.user" PackagePath="content\BlazorTemplate\AuthExtensions\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Include="..\Database\**\*" Exclude="..\Database\**\bin\**;..\Database\**\obj\**;..\Database\**\*.user" PackagePath="content\BlazorTemplate\Database\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Include="..\Web\**\*" Exclude="..\Web\**\bin\**;..\Web\**\obj\**;..\Web\**\*.user" PackagePath="content\BlazorTemplate\Web\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Include="..\.gitattributes;..\.gitignore;..\BlazorTemplate.slnx;..\Directory.Packages.props;..\readme.md" PackagePath="content\BlazorTemplate\%(Filename)%(Extension)" />
+    <Compile Remove="**\*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\readme.md" Pack="true" PackagePath="README.md" />
+  </ItemGroup>
+
+</Project>
