@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261127231815_CategoryLevelTemp";
+    public override string LastMigrationId => "20261204190207_SavedSearches";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -297,6 +297,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("jsonb");
 
+                b.Property<int?>("RetentionDays")
+                    .HasColumnType("integer");
+
                 b.Property<string>("Template")
                     .IsRequired()
                     .HasColumnType("text");
@@ -307,6 +310,27 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.ToTable("Entries", "logging");
+            });
+
+        modelBuilder.Entity("ShambleLog.Core.Entities.SavedSearch", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
+
+                b.Property<string>("Criteria")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.HasKey("Id");
+
+                b.ToTable("SavedSearches");
             });
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
