@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261204190207_SavedSearches";
+    public override string LastMigrationId => "20261205115946_CategoryRetentionDays";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -238,6 +238,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.Property<int>("Level")
                     .HasColumnType("integer");
 
+                b.Property<int?>("RetentionDays")
+                    .HasColumnType("integer");
+
                 b.HasKey("Category");
 
                 b.ToTable("CategoryLevels", "logging");
@@ -326,7 +329,8 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Name")
                     .IsRequired()
-                    .HasColumnType("text");
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)");
 
                 b.HasKey("Id");
 
