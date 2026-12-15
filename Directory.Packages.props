@@ -11,8 +11,8 @@
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Tools" Version="11.0.1" />
     <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="11.0.0" />
     <PackageVersion Include="Radzen.Blazor" Version="13.7.0" />
-    <PackageVersion Include="ShambleLog.Core" Version="1.2.2" />
-    <PackageVersion Include="ShambleLog.PostgreSQL" Version="1.2.2" />
-    <PackageVersion Include="ShambleLog.RCL" Version="1.2.4" />
+    <PackageVersion Include="ShambleLog.Core" Version="1.3.0" />
+    <PackageVersion Include="ShambleLog.PostgreSQL" Version="1.3.0" />
+    <PackageVersion Include="ShambleLog.RCL" Version="1.3.0" />
   </ItemGroup>
 </Project>
