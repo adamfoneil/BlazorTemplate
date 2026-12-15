@@ -1,6 +1,5 @@
 <Solution>
   <Project Path="AuthExtensions/AuthExtensions.csproj" />
   <Project Path="Database/Database.csproj" />
-  <Project Path="Package/Package.csproj" />
   <Project Path="Web/Web.csproj" />
 </Solution>
