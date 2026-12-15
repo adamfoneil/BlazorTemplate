@@ -36,10 +36,18 @@
 </div>
 
 @code {
+    [CascadingParameter] private Task<AuthenticationState> AuthenticationState { get; set; } = default!;
+
     ApplicationUser? _user;
 
-    protected override async Task OnInitializedAsync()
+    protected override async Task OnParametersSetAsync()
     {
-        _user = await CurrentUser.GetAsync();
+        var stateTask = AuthenticationState;
+        _user = null;
+        var state = await stateTask;
+        if (stateTask == AuthenticationState)
+        {
+            _user = CurrentUser.Get(state.User);
+        }
     }
 }

@@ -2,7 +2,7 @@ This is a set of objects to make it easy to get the current `IdentityUser` in yo
 
 ## Overview
 
-Custom user properties are baked into the user's `ClaimsPrincipal` at login time by a claims factory. `CurrentUserAccessor<TUser>` reads those claims from `AuthenticationStateProvider` and hydrates a strongly-typed `TUser` instance — no extra database round-trip needed on each page.
+Custom user properties are baked into the user's `ClaimsPrincipal` at login time by a claims factory. `CurrentUserAccessor<TUser>` reads those claims from a supplied principal and hydrates a strongly-typed `TUser` instance — no extra database round-trip needed on each page.
 
 ## Setup
 
@@ -43,11 +43,12 @@ builder.Services.AddIdentityCore<ApplicationUser>(options => options.SignIn.Requ
 ```
 
 
-### 4. Resolve the user once in your layout and cascade it
+### 4. Resolve the user in your layout and cascade it
 
-Inject `CurrentUserAccessor` into your layout (e.g. `MainLayout.razor`), call `GetAsync()` once, and wrap the body in a `<CascadingValue>`:
+Register cascading authentication state with `builder.Services.AddCascadingAuthenticationState()`. Inject `CurrentUserAccessor` into your layout (e.g. `MainLayout.razor`) and use the cascading authentication state to update the user when it changes:
 
 ```razor
+@using Microsoft.AspNetCore.Components.Authorization
 @inject CurrentUserAccessor<ApplicationUser> CurrentUser
 
 <CascadingValue Value="user">
@@ -55,18 +56,25 @@ Inject `CurrentUserAccessor` into your layout (e.g. `MainLayout.razor`), call `G
 </CascadingValue>
 
 @code {
+	[CascadingParameter] private Task<AuthenticationState> AuthenticationState { get; set; } = default!;
 	ApplicationUser? user;
 
-	protected override async Task OnInitializedAsync()
+	protected override async Task OnParametersSetAsync()
 	{
-		user = await CurrentUser.GetAsync();
+		var stateTask = AuthenticationState;
+		user = null;
+		var state = await stateTask;
+		if (stateTask == AuthenticationState)
+		{
+			user = CurrentUser.Get(state.User);
+		}
 	}
 }
 ```
 
-See example [MainLayout.razor](../BlazorApp/Components/Layout/MainLayout.razor)
+See example [MainLayout.razor](../Web/Components/Layout/MainLayout.razor).
 
-`GetAsync()` returns `TUser?` — `null` when the user is not authenticated.
+`Get(ClaimsPrincipal)` returns `TUser?` — `null` when the user is not authenticated. Previously obtained user objects are snapshots and do not update automatically.
 
 ### 5. Consume the user in child components via `[CascadingParameter]`
 
@@ -78,9 +86,9 @@ Any page or component nested under the layout can receive the user without injec
 }
 ```
 
-This avoids calling `GetAsync()` repeatedly on every component and keeps user access uniform across the app.
+This avoids mapping the claims in every component and keeps user access uniform across the app.
 
-See example [UserInfo.razor](../BlazorApp/Components/Pages/UserInfo.razor), [Items page](../BlazorApp/Components/Items/Page.razor)
+See example [Home.razor](../Web/Components/Pages/Home.razor).
 
 **Important** Changes to user's profile don't propagate until the user logs in again after making profile changes.
 

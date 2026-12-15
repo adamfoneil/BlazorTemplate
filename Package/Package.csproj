@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <PackageId>AO.BlazorTemplate</PackageId>
-    <PackageVersion>1.0.1</PackageVersion>
+    <PackageVersion>1.0.2</PackageVersion>
     <Title>Blazor Template (Adam O'Neil)</Title>
     <Authors>Adam O'Neil</Authors>
     <Description>A Blazor Server template project created by Adam O'Neil.</Description>
