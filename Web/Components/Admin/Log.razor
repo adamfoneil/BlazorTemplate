@@ -1,12 +1,13 @@
 ﻿@page "/Admin/Log"
 @using Microsoft.AspNetCore.Authorization
+@using ShambleLog.Core.Logger
 @using ShambleLog.Core.Queries
 @using ShambleLog.RCL
 @attribute [Authorize(Roles = "Admin")]
-@inject CategoryLevelQuery CategoryLevelQuery
 @inject ScopedQueryRunner Queries
+@inject CategoryGate CategoryGate
 
-<LogViewer CategoryLevelQuery="CategoryLevelQuery" Queries="Queries" EFCoreEnabled="true" />
+<LogViewer Queries="Queries" EFCoreEnabled="true" CategoryGate="CategoryGate" />
 
 @code {
 
